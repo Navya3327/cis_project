@@ -1,0 +1,144 @@
+{
+  "rules": [
+    {
+      "id": "SQL-001",
+      "name": "SQL Injection - Classic OR",
+      "category": "SQL_INJECTION",
+      "severity": "Critical",
+      "patterns": ["'\\s*or\\s*'?1'?\\s*=\\s*'?1", "\"\\s*or\\s*\"?1\"?\\s*=\\s*\"?1", "' or 1=1", "\" or 1=1"],
+      "targets": ["url", "params", "body", "headers"],
+      "action": "block",
+      "description": "Detects classic SQL injection OR-based bypass"
+    },
+    {
+      "id": "SQL-002",
+      "name": "SQL Injection - UNION SELECT",
+      "category": "SQL_INJECTION",
+      "severity": "Critical",
+      "patterns": ["union\\s+select", "union\\s+all\\s+select", "union\\s+distinct\\s+select"],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects UNION-based SQL injection for data extraction"
+    },
+    {
+      "id": "SQL-003",
+      "name": "SQL Injection - DROP/DELETE",
+      "category": "SQL_INJECTION",
+      "severity": "Critical",
+      "patterns": ["drop\\s+table", "delete\\s+from", "truncate\\s+table", "drop\\s+database"],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects destructive SQL commands"
+    },
+    {
+      "id": "SQL-004",
+      "name": "SQL Injection - Comments",
+      "category": "SQL_INJECTION",
+      "severity": "High",
+      "patterns": ["--\\s*$", "/\\*.*\\*/", "#\\s*$", "';\\s*--"],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects SQL comment injection used to truncate queries"
+    },
+    {
+      "id": "SQL-005",
+      "name": "SQL Injection - Stacked Queries",
+      "category": "SQL_INJECTION",
+      "severity": "High",
+      "patterns": ["';\\s*(insert|update|delete|drop|create|exec)", "\";\\s*(insert|update|delete|drop|create|exec)"],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects stacked/batched SQL query injection"
+    },
+    {
+      "id": "XSS-001",
+      "name": "XSS - Script Tag",
+      "category": "XSS",
+      "severity": "High",
+      "patterns": ["<script[^>]*>", "</script>", "<script>"],
+      "targets": ["url", "params", "body", "headers"],
+      "action": "block",
+      "description": "Detects script tag injection"
+    },
+    {
+      "id": "XSS-002",
+      "name": "XSS - Event Handlers",
+      "category": "XSS",
+      "severity": "High",
+      "patterns": ["on(load|click|mouseover|error|focus|blur|submit|change|keydown|keyup)\\s*=", "onerror\\s*=", "onload\\s*="],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects HTML event handler injection"
+    },
+    {
+      "id": "XSS-003",
+      "name": "XSS - JavaScript Protocol",
+      "category": "XSS",
+      "severity": "Medium",
+      "patterns": ["javascript\\s*:", "vbscript\\s*:", "data\\s*:text/html"],
+      "targets": ["url", "params", "body", "headers"],
+      "action": "block",
+      "description": "Detects javascript: protocol injection in URLs/attributes"
+    },
+    {
+      "id": "XSS-004",
+      "name": "XSS - Iframe Injection",
+      "category": "XSS",
+      "severity": "Medium",
+      "patterns": ["<iframe[^>]*>", "<frame[^>]*>", "<object[^>]*>", "<embed[^>]*>"],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects iframe/frame/object injection for content embedding"
+    },
+    {
+      "id": "CMD-001",
+      "name": "Command Injection - Shell Operators",
+      "category": "COMMAND_INJECTION",
+      "severity": "Critical",
+      "patterns": [";\\s*(ls|cat|pwd|whoami|id|uname)", "\\|\\s*(ls|cat|pwd|whoami|id|uname)", "&\\s*(ls|cat|pwd|whoami|id|uname)"],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects command chaining using shell operators"
+    },
+    {
+      "id": "CMD-002",
+      "name": "Command Injection - Path Traversal",
+      "category": "COMMAND_INJECTION",
+      "severity": "High",
+      "patterns": ["\\.\\./", "\\.\\.\\\\", "%2e%2e%2f", "%2e%2e/", "\\.\\./etc/passwd", "\\.\\./windows/system32"],
+      "targets": ["url", "params", "body", "headers"],
+      "action": "block",
+      "description": "Detects directory traversal / path traversal attacks"
+    },
+    {
+      "id": "CMD-003",
+      "name": "Command Injection - System Commands",
+      "category": "COMMAND_INJECTION",
+      "severity": "Critical",
+      "patterns": ["(;|\\||&|`|\\$\\()\\s*(rm|wget|curl|nc|bash|sh|python|perl|php)\\s"],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects execution of dangerous system commands"
+    },
+    {
+      "id": "LFI-001",
+      "name": "Local File Inclusion",
+      "category": "FILE_INCLUSION",
+      "severity": "High",
+      "patterns": ["(include|require|include_once|require_once)\\s*\\(.*\\.\\."],
+      "targets": ["url", "params", "body"],
+      "action": "block",
+      "description": "Detects local file inclusion attempts"
+    },
+    {
+      "id": "BOT-001",
+      "name": "Suspicious User-Agent",
+      "category": "BOT",
+      "severity": "Low",
+      "patterns": ["sqlmap", "nikto", "nmap", "masscan", "dirbuster", "burpsuite", "metasploit"],
+      "targets": ["headers"],
+      "action": "block",
+      "description": "Detects known security scanner / attack tool user-agents"
+    }
+  ]
+}
